@@ -1,35 +1,32 @@
-
-const STORAGE_KEYS = {
-  accounts: "preditor_roblox_accounts_v1",
-  sessions: "preditor_roblox_launches_v1"
-};
-
+const ACCOUNT_KEY = "preditor_roblox_accounts_v2";
+const LAUNCH_KEY = "preditor_roblox_launches_v2";
 const MAX_ACCOUNTS = 3;
 const ROBLOX_URL = "https://www.roblox.com/home";
 
-let accounts = loadData(STORAGE_KEYS.accounts, []);
-let sessions = loadData(STORAGE_KEYS.sessions, []);
+let accounts = load(ACCOUNT_KEY);
+let launches = load(LAUNCH_KEY);
 let editingId = null;
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
-
-function loadData(key, fallback) {
+function load(key) {
   try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(value) ? value : fallback;
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
-function saveData() {
-  localStorage.setItem(STORAGE_KEYS.accounts, JSON.stringify(accounts));
-  localStorage.setItem(STORAGE_KEYS.sessions, JSON.stringify(sessions));
+function save() {
+  localStorage.setItem(ACCOUNT_KEY, JSON.stringify(accounts));
+  localStorage.setItem(LAUNCH_KEY, JSON.stringify(launches));
 }
 
-function makeId() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function escapeHTML(value) {
@@ -42,174 +39,90 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showToast(message) {
-  const toast = $("#toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2500);
-}
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === page);
+  });
 
-function navigate(page) {
-  const target = $(`#page-${page}`);
-  if (!target) return;
-
-  $$(".page").forEach(section => section.classList.remove("active"));
-  target.classList.add("active");
-
-  $$(".nav-item").forEach(button => {
+  document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.toggle("active", button.dataset.page === page);
   });
 
-  $("#pageName").textContent = page.toUpperCase();
-  $("#sidebar").classList.remove("open");
+  document.getElementById("pageName").textContent = page.toUpperCase();
+  document.getElementById("sidebar").classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
+
+  render();
 }
 
-$$("[data-page]").forEach(button => {
-  button.addEventListener("click", () => navigate(button.dataset.page));
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
-$$("[data-go]").forEach(button => {
-  button.addEventListener("click", () => navigate(button.dataset.go));
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.go));
 });
 
-$("#menuButton").addEventListener("click", () => {
-  $("#sidebar").classList.toggle("open");
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
 });
 
-function updateDate() {
-  $("#dateDisplay").textContent = new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  }).format(new Date()).toUpperCase();
-}
+document.addEventListener("click", event => {
+  const sidebar = document.getElementById("sidebar");
+  const menu = document.getElementById("menuBtn");
 
-function updateDashboard() {
-  const count = accounts.length;
-  $("#homeAccountCount").textContent = String(count).padStart(2, "0");
-  $("#accountCount").textContent = count;
-  $("#launchCount").textContent = String(sessions.length).padStart(2, "0");
-  $("#accountSummary").textContent = `${count} / ${MAX_ACCOUNTS} PROFILES`;
-
-  renderRecentAccounts();
-  renderAccountCards();
-  renderSessions();
-}
-
-function renderRecentAccounts() {
-  const container = $("#recentList");
-
-  if (!accounts.length) {
-    container.innerHTML = `<div class="empty-state">No accounts saved yet. Add your first profile.</div>`;
-    return;
+  if (
+    window.innerWidth <= 850 &&
+    sidebar.classList.contains("open") &&
+    !sidebar.contains(event.target) &&
+    !menu.contains(event.target)
+  ) {
+    sidebar.classList.remove("open");
   }
-
-  container.innerHTML = accounts.slice(0, 3).map(account => `
-    <div class="recent-item">
-      <div class="avatar">${escapeHTML(account.username.charAt(0).toUpperCase())}</div>
-      <div class="recent-meta">
-        <strong>${escapeHTML(account.name)}</strong>
-        <small>@${escapeHTML(account.username)}</small>
-      </div>
-      <button class="mini-launch" data-launch="${escapeHTML(account.id)}">LAUNCH ↗</button>
-    </div>
-  `).join("");
-}
-
-function renderAccountCards() {
-  const container = $("#accountGrid");
-
-  if (!accounts.length) {
-    container.innerHTML = `<div class="empty-state">No profiles yet. Select “Add Account” to create your first profile.</div>`;
-    return;
-  }
-
-  container.innerHTML = accounts.map((account, index) => `
-    <article class="account-card">
-      <div class="account-card-top">
-        <div class="account-avatar">${escapeHTML(account.username.charAt(0).toUpperCase())}</div>
-        <span class="account-tag">PROFILE / 0${index + 1}</span>
-      </div>
-      <h3>${escapeHTML(account.name)}</h3>
-      <p>@${escapeHTML(account.username)}</p>
-      ${account.note ? `<div class="account-note">${escapeHTML(account.note)}</div>` : ""}
-      <div class="account-actions">
-        <button data-launch="${escapeHTML(account.id)}">OPEN ROBLOX ↗</button>
-        <button data-edit="${escapeHTML(account.id)}">EDIT</button>
-        <button class="delete-account" data-delete="${escapeHTML(account.id)}" aria-label="Delete account">×</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function renderSessions() {
-  const container = $("#activityList");
-
-  if (!sessions.length) {
-    container.innerHTML = `<div class="empty-state">No launch activity yet.</div>`;
-    return;
-  }
-
-  container.innerHTML = sessions.slice(0, 30).map(session => `
-    <div class="activity-item">
-      <div class="avatar">↗</div>
-      <div class="activity-meta">
-        <strong>${escapeHTML(session.name)}</strong>
-        <small>@${escapeHTML(session.username)} · ${escapeHTML(session.time)}</small>
-      </div>
-      <span class="account-tag">LAUNCH REQUESTED</span>
-    </div>
-  `).join("");
-}
+});
 
 function openModal(account = null) {
   editingId = account ? account.id : null;
-  $("#modalTitle").innerHTML = account ? "Edit account<span>.</span>" : "Add account<span>.</span>";
-  $("#saveAccountButton").textContent = account ? "UPDATE PROFILE" : "SAVE PROFILE";
-  $("#accountName").value = account?.name || "";
-  $("#robloxUsername").value = account?.username || "";
-  $("#accountNote").value = account?.note || "";
-  $("#accountModal").classList.add("open");
-  $("#accountName").focus();
+
+  document.getElementById("modalTitle").textContent =
+    account ? "Edit account." : "Add account.";
+
+  document.getElementById("profileName").value = account?.name || "";
+  document.getElementById("robloxUsername").value = account?.username || "";
+  document.getElementById("profileNote").value = account?.note || "";
+
+  document.getElementById("accountModal").classList.add("open");
 }
 
 function closeModal() {
-  $("#accountModal").classList.remove("open");
-  $("#accountForm").reset();
+  document.getElementById("accountModal").classList.remove("open");
+  document.getElementById("accountForm").reset();
   editingId = null;
 }
 
-$("#addAccountButton").addEventListener("click", () => {
+document.getElementById("addAccountBtn").addEventListener("click", () => {
   if (accounts.length >= MAX_ACCOUNTS) {
-    showToast("Maximum of 3 profiles reached.");
+    toast("Maximum of 3 profiles reached.");
     return;
   }
   openModal();
 });
 
-$("#closeModal").addEventListener("click", closeModal);
-$("#cancelModal").addEventListener("click", closeModal);
+document.getElementById("closeModal").addEventListener("click", closeModal);
 
-$("#accountModal").addEventListener("click", event => {
-  if (event.target === $("#accountModal")) closeModal();
+document.getElementById("accountModal").addEventListener("click", event => {
+  if (event.target.id === "accountModal") closeModal();
 });
 
-$("#accountForm").addEventListener("submit", event => {
+document.getElementById("accountForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  const name = $("#accountName").value.trim();
-  const username = $("#robloxUsername").value.trim().replace(/^@/, "");
-  const note = $("#accountNote").value.trim();
+  const name = document.getElementById("profileName").value.trim();
+  const username = document.getElementById("robloxUsername").value.trim();
+  const note = document.getElementById("profileNote").value.trim();
 
-  if (!name || !username) {
-    showToast("Enter a profile name and Roblox username.");
-    return;
-  }
-
-  if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
-    showToast("Check the Roblox username format.");
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+    toast("Enter a valid Roblox username.");
     return;
   }
 
@@ -219,110 +132,166 @@ $("#accountForm").addEventListener("submit", event => {
         ? { ...account, name, username, note }
         : account
     );
-    showToast("Profile updated.");
+    toast("Profile updated.");
   } else {
     if (accounts.length >= MAX_ACCOUNTS) {
-      showToast("Maximum of 3 profiles reached.");
+      toast("Maximum of 3 profiles reached.");
       return;
     }
 
     accounts.unshift({
-      id: makeId(),
+      id: crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now()),
       name,
       username,
       note,
       createdAt: new Date().toISOString()
     });
 
-    showToast("Profile saved.");
+    toast("Account saved.");
   }
 
-  saveData();
-  updateDashboard();
+  save();
   closeModal();
+  render();
 });
 
-document.addEventListener("click", event => {
-  const launchButton = event.target.closest("[data-launch]");
-  const editButton = event.target.closest("[data-edit]");
-  const deleteButton = event.target.closest("[data-delete]");
+function deleteAccount(id) {
+  if (!confirm("Delete this saved profile?")) return;
 
-  if (launchButton) {
-    launchAccount(launchButton.dataset.launch);
-  }
-
-  if (editButton) {
-    const account = accounts.find(item => item.id === editButton.dataset.edit);
-    if (account) openModal(account);
-  }
-
-  if (deleteButton) {
-    deleteAccount(deleteButton.dataset.delete);
-  }
-});
+  accounts = accounts.filter(account => account.id !== id);
+  save();
+  render();
+  toast("Profile deleted.");
+}
 
 function launchAccount(id) {
   const account = accounts.find(item => item.id === id);
   if (!account) return;
 
-  sessions.unshift({
-    id: makeId(),
+  launches.unshift({
+    id: Date.now(),
     name: account.name,
     username: account.username,
-    time: new Date().toLocaleString()
+    time: new Date().toISOString()
   });
 
-  sessions = sessions.slice(0, 50);
-  saveData();
-  updateDashboard();
+  launches = launches.slice(0, 50);
+  save();
+  render();
 
-  showToast(`Opening Roblox for @${account.username}`);
-
-  // Roblox handles the actual sign-in. This does not switch accounts
-  // automatically or create a separate simultaneous game session.
+  // Opens Roblox. This does not switch Roblox accounts.
   window.open(ROBLOX_URL, "_blank", "noopener,noreferrer");
+
+  toast("Roblox launch requested.");
 }
 
-function deleteAccount(id) {
+function accountMarkup(account) {
+  const name = escapeHTML(account.name);
+  const username = escapeHTML(account.username);
+  const note = escapeHTML(account.note || "No personal note");
+
+  return `
+    <article class="account-card">
+      <div class="account-main">
+        <div class="avatar">${name.charAt(0).toUpperCase()}</div>
+        <div>
+          <h3>${name}</h3>
+          <p>@${username}</p>
+          <p>${note}</p>
+        </div>
+      </div>
+
+      <div class="account-actions">
+        <button class="small-btn launch" data-action="launch" data-id="${account.id}">LAUNCH ↗</button>
+        <button class="small-btn" data-action="edit" data-id="${account.id}">EDIT</button>
+        <button class="small-btn delete" data-action="delete" data-id="${account.id}">DELETE</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderAccounts() {
+  const query = document.getElementById("accountSearch").value
+    .trim()
+    .toLowerCase();
+
+  const filtered = accounts.filter(account =>
+    `${account.name} ${account.username}`.toLowerCase().includes(query)
+  );
+
+  const html = filtered.length
+    ? filtered.map(accountMarkup).join("")
+    : `<div class="empty-state">NO MATCHING ACCOUNTS FOUND.</div>`;
+
+  document.getElementById("accountsList").innerHTML = html;
+
+  document.getElementById("recentAccounts").innerHTML = accounts.length
+    ? accounts.slice(0, 3).map(accountMarkup).join("")
+    : `<div class="empty-state">NO ACCOUNTS ADDED YET.</div>`;
+}
+
+function renderSessions() {
+  const list = document.getElementById("sessionList");
+
+  list.innerHTML = launches.length
+    ? launches.map(item => `
+      <div class="session-entry">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong><br>
+          <small>@${escapeHTML(item.username)}</small>
+        </div>
+        <small>${new Date(item.time).toLocaleString()}</small>
+      </div>
+    `).join("")
+    : `<div class="empty-state">NO LAUNCH ACTIVITY YET.</div>`;
+}
+
+function renderDashboard() {
+  document.getElementById("accountCount").textContent =
+    String(accounts.length).padStart(2, "0");
+
+  document.getElementById("launchCount").textContent =
+    String(launches.length).padStart(2, "0");
+
+  document.getElementById("dateLabel").textContent =
+    new Date().toLocaleDateString(undefined, {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }).toUpperCase();
+}
+
+function render() {
+  renderDashboard();
+  renderAccounts();
+  renderSessions();
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
   const account = accounts.find(item => item.id === id);
-  if (!account) return;
 
-  if (!confirm(`Delete the profile "${account.name}"?`)) return;
-
-  accounts = accounts.filter(item => item.id !== id);
-  saveData();
-  updateDashboard();
-  showToast("Profile deleted.");
-}
-
-$("#clearSessionsButton").addEventListener("click", () => {
-  if (!sessions.length) {
-    showToast("No launch history to clear.");
-    return;
-  }
-
-  if (!confirm("Clear all launch history?")) return;
-
-  sessions = [];
-  saveData();
-  updateDashboard();
-  showToast("Launch history cleared.");
+  if (action === "launch") launchAccount(id);
+  if (action === "edit" && account) openModal(account);
+  if (action === "delete") deleteAccount(id);
 });
 
-$("#resetButton").addEventListener("click", () => {
-  if (!confirm("This will delete all saved profiles and launch history from this browser. Continue?")) return;
+document.getElementById("accountSearch").addEventListener("input", renderAccounts);
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Permanently delete all saved profiles and launch history from this browser?")) return;
 
   accounts = [];
-  sessions = [];
-  saveData();
-  updateDashboard();
-  navigate("home");
-  showToast("Local system data reset.");
+  launches = [];
+  save();
+  render();
+  toast("Local data reset.");
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeModal();
-});
-
-updateDate();
-updateDashboard();
+render();
