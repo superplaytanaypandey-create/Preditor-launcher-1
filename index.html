@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050809">
+<title>PREDITOR — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="frame">
+  <nav class="dock" aria-label="Portfolio navigation">
+    <button class="nav active" data-page="home" aria-label="Home"><span>◆</span><em>home</em></button>
+    <button class="nav" data-page="music" aria-label="Music"><span>◉</span><em>music</em></button>
+    <button class="nav" data-page="projects" aria-label="Projects"><span>▰</span><em>projects</em></button>
+    <button class="nav" data-page="journal" aria-label="Journal"><span>▤</span><em>journal</em></button>
+    <button class="nav" data-page="more" aria-label="More"><span>•••</span><em>more</em></button>
+  </nav>
+
+  <section class="page active" id="home">
+    <div class="home-wrap">
+      <div class="identity">
+        <div class="avatar"><span>P</span><i></i></div>
+        <div><h1>PREDITOR</h1><p>@preditor</p></div>
+      </div>
+      <p class="intro">i'm PREDITOR — into gaming, building digital projects, exploring tech, and creating things that stand out. always working on something new.</p>
+      <a class="pill-link" href="#more" data-goto="more">▣ &nbsp; commissions <span>→</span></a>
+      <div class="now-card">
+        <div><strong>Currently playing</strong><small>BGMI · Minecraft</small></div>
+        <div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="clock" id="clock">00:00:00</div>
+    </div>
+  </section>
+
+  <section class="page" id="music">
+    <header class="page-heading"><h2>music</h2><p>what's on repeat right now</p></header>
+    <article class="music-card">
+      <div class="card-top"><strong>My playlist</strong><div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="spotify-placeholder">
+        <div class="cover-art"><span>Ｐ</span><small>PREDITOR / RADIO</small></div>
+        <div class="track-meta"><b>Late Night Mix</b><span>personal playlist</span><button id="playPreview" class="play">▶ &nbsp; preview vibe</button></div>
+      </div>
+      <div class="track"><span class="track-no">01</span><div><b>Night Drive</b><small>Late night energy</small></div><span>03:12</span></div>
+      <div class="track"><span class="track-no">02</span><div><b>After Hours</b><small>Chill / slowed</small></div><span>02:48</span></div>
+      <div class="track"><span class="track-no">03</span><div><b>Neon Skies</b><small>Focus mode</small></div><span>03:35</span></div>
+      <p class="hint">Replace this demo playlist with your Spotify playlist embed when ready.</p>
+    </article>
+  </section>
+
+  <section class="page" id="projects">
+    <div class="project-feature">
+      <div class="project-visual"><div class="visual-window"><span class="window-dots">● ● ●</span><b>PREDITOR LABS</b><small>digital experiments / 2026</small><div class="visual-lines"></div></div></div>
+      <div class="project-title"><div><h2 id="projectName">Personal Portfolio</h2><p id="projectYear">2026</p></div><div class="project-state"><b id="projectStatus">In progress</b><small>project</small></div></div>
+    </div>
+    <div class="slider-controls"><button id="prevProject" aria-label="Previous project">←</button><div id="dots" class="dots"></div><button id="nextProject" aria-label="Next project">→</button></div>
+    <p class="project-description" id="projectDescription">A personal corner of the internet to share what I build, what I like and what I'm exploring.</p>
+    <div class="tech-list"><div><b id="techOne">HTML</b><small>interface</small></div><div><b id="techTwo">CSS</b><small>visual design</small></div></div>
+    <div class="tags" id="projectTags"><span>portfolio</span><span>web</span><span>design</span></div>
+  </section>
+
+  <section class="page" id="journal">
+    <header class="page-heading"><h2>journal</h2><p>things i've made, tried and explored</p></header>
+    <div class="journal-list" id="journalList">
+      <article><small>dec 2026　·　project</small><h3>Personal Portfolio</h3><p>A minimal personal website with a dark interface, smooth navigation and a little blue glow.</p></article>
+      <article><small>nov 2026　·　gaming</small><h3>Gaming Setup & Experiments</h3><p>Testing games, settings and tools; collecting ideas for future builds.</p></article>
+      <article><small>oct 2026　·　learning</small><h3>Learning & Building</h3><p>Exploring web development and experimenting with small digital projects.</p></article>
+    </div>
+  </section>
+
+  <section class="page" id="more">
+    <header class="page-heading"><h2>more</h2><p>everything else that didn't fit anywhere</p></header>
+    <div class="more-grid">
+      <a class="more-card" href="#" id="setupLink"><span class="ghost-icon">▣</span><b>setup</b><small>gear & apps</small></a>
+      <a class="more-card" href="https://discord.com/" target="_blank" rel="noreferrer"><span class="ghost-icon">◉</span><b>contact</b><small>say hi</small></a>
+      <a class="more-card wide" href="mailto:your-email@example.com"><span class="ghost-icon">▱</span><b>commissions</b><small>work with me</small></a>
+    </div>
+    <div class="socials"><a href="https://discord.com/" target="_blank" rel="noreferrer">DISCORD ↗</a><a href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="mailto:your-email@example.com">EMAIL ↗</a></div>
+  </section>
+  <footer><span>PREDITOR © <span id="year"></span></span><span>BUILT DIFFERENT<span class="blue">.</span></span></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
