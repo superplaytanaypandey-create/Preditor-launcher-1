@@ -1,84 +1,278 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050809">
-<title>PREDITOR — Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>PREDITOR — Roblox Control</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<main class="frame">
-  <nav class="dock" aria-label="Portfolio navigation">
-    <button class="nav active" data-page="home" aria-label="Home"><span>◆</span><em>home</em></button>
-    <button class="nav" data-page="music" aria-label="Music"><span>◉</span><em>music</em></button>
-    <button class="nav" data-page="projects" aria-label="Projects"><span>▰</span><em>projects</em></button>
-    <button class="nav" data-page="journal" aria-label="Journal"><span>▤</span><em>journal</em></button>
-    <button class="nav" data-page="more" aria-label="More"><span>•••</span><em>more</em></button>
-  </nav>
+  <div class="app-shell">
 
-  <section class="page active" id="home">
-    <div class="home-wrap">
-      <div class="identity">
-        <div class="avatar"><span>P</span><i></i></div>
-        <div><h1>PREDITOR</h1><p>@preditor</p></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-symbol">P</span>
+        <span class="brand-name">PREDITOR<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation">
+        <button class="nav-item active" data-page="home">
+          <span class="nav-icon">⌂</span> Home
+        </button>
+        <button class="nav-item" data-page="accounts">
+          <span class="nav-icon">◫</span> Accounts
+          <span class="nav-count" id="accountCount">0</span>
+        </button>
+        <button class="nav-item" data-page="sessions">
+          <span class="nav-icon">◉</span> Sessions
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <span class="live-dot"></span>
+          <div>
+            <strong>LOCAL SYSTEM</strong>
+            <small>Running in browser</small>
+          </div>
+        </div>
+        <div class="sidebar-version">PREDITOR SYSTEMS / 01.0</div>
       </div>
-      <p class="intro">i'm PREDITOR — into gaming, building digital projects, exploring tech, and creating things that stand out. always working on something new.</p>
-      <a class="pill-link" href="#more" data-goto="more">▣ &nbsp; commissions <span>→</span></a>
-      <div class="now-card">
-        <div><strong>Currently playing</strong><small>BGMI · Minecraft</small></div>
-        <div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">PREDITOR <span>/</span> <b id="pageName">HOME</b></div>
+        <div class="top-status"><span class="live-dot"></span> SYSTEM ONLINE</div>
+      </header>
+
+      <div class="page-wrap">
+
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">PREDITOR / CONTROL CENTER</div>
+              <h1>Welcome <span>back.</span></h1>
+              <p>Your Roblox account workspace, all in one place.</p>
+            </div>
+            <div class="date-display" id="dateDisplay">-- / -- / ----</div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-content">
+              <div class="eyebrow">MULTI ACCOUNT MANAGEMENT</div>
+              <h2>One system.<br><span>Multiple identities.</span></h2>
+              <p>Organize your Roblox profiles and launch the experience from one clean dashboard.</p>
+              <button class="primary-button" data-go="accounts">MANAGE ACCOUNTS <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="hero-p">P</div>
+              <div class="art-caption">PREDITOR / 001</div>
+            </div>
+            <div class="hero-index">01 — CONTROL</div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">OVERVIEW</div>
+              <h2>System statistics</h2>
+            </div>
+            <span class="subtle-tag">LIVE LOCAL DATA</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon">◫</span>
+              <span class="stat-label">SAVED ACCOUNTS</span>
+              <strong id="homeAccountCount">00</strong>
+              <small>Profiles stored locally</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">◉</span>
+              <span class="stat-label">LAUNCH RECORDS</span>
+              <strong id="launchCount">00</strong>
+              <small>Launches from this browser</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">⌁</span>
+              <span class="stat-label">SYSTEM STATUS</span>
+              <strong class="status-word">READY</strong>
+              <small>Dashboard operational</small>
+            </article>
+          </div>
+
+          <div class="section-heading recent-heading">
+            <div>
+              <div class="eyebrow">QUICK ACCESS</div>
+              <h2>Recent accounts</h2>
+            </div>
+            <button class="text-button" data-go="accounts">VIEW ALL ↗</button>
+          </div>
+          <div class="recent-list" id="recentList">
+            <div class="empty-state">No accounts saved yet. Add your first profile.</div>
+          </div>
+
+          <div class="notice">
+            <span>ⓘ</span>
+            <p>PREDITOR organizes profile names only. Roblox sign-in happens through Roblox itself. Multiple simultaneous sessions are not guaranteed on Android.</p>
+          </div>
+        </section>
+
+        <!-- ACCOUNTS -->
+        <section class="page" id="page-accounts">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">WORKSPACE / PROFILES</div>
+              <h1>Accounts<span>.</span></h1>
+              <p>Keep your Roblox profiles organized in one place.</p>
+            </div>
+            <button class="primary-button" id="addAccountButton">＋ ADD ACCOUNT</button>
+          </div>
+
+          <div class="account-toolbar">
+            <span class="subtle-tag" id="accountSummary">0 / 3 PROFILES</span>
+            <span class="toolbar-note">STORED ON THIS DEVICE</span>
+          </div>
+
+          <div class="account-grid" id="accountGrid"></div>
+        </section>
+
+        <!-- SESSIONS -->
+        <section class="page" id="page-sessions">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">WORKSPACE / LAUNCH ACTIVITY</div>
+              <h1>Sessions<span>.</span></h1>
+              <p>Review launch activity from this browser.</p>
+            </div>
+            <button class="outline-button" id="clearSessionsButton">CLEAR HISTORY</button>
+          </div>
+
+          <div class="session-info">
+            <div class="session-info-icon">◉</div>
+            <div>
+              <strong>Roblox launch manager</strong>
+              <p>Choose a saved profile to open Roblox. You may need to sign in to the selected account inside Roblox.</p>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">ACTIVITY LOG</div>
+              <h2>Recent launches</h2>
+            </div>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="empty-state">No launch activity yet.</div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">SYSTEM / PREFERENCES</div>
+              <h1>Settings<span>.</span></h1>
+              <p>Manage your local PREDITOR workspace.</p>
+            </div>
+          </div>
+
+          <div class="settings-panel">
+            <div class="setting-row">
+              <div>
+                <strong>Interface theme</strong>
+                <p>Use the PREDITOR monochrome interface.</p>
+              </div>
+              <span class="setting-value">DARK / MONOCHROME</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Profile storage</strong>
+                <p>Account display names are saved in this browser only.</p>
+              </div>
+              <span class="setting-value">LOCAL STORAGE</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Maximum profiles</strong>
+                <p>Up to three profiles in this version.</p>
+              </div>
+              <span class="setting-value">03 SLOTS</span>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Clear local data</strong>
+                <p>Remove saved profiles and launch history from this browser.</p>
+              </div>
+              <button class="danger-button" id="resetButton">RESET SYSTEM DATA</button>
+            </div>
+          </div>
+
+          <div class="about-panel">
+            <div class="about-logo">P</div>
+            <div>
+              <div class="eyebrow">BUILT UNDER</div>
+              <h2>PREDITOR<span>.</span></h2>
+              <p>Personal control interface / Roblox profile manager</p>
+              <small>VERSION 1.0.0</small>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© PREDITOR SYSTEMS</span>
+          <span>DESIGNED FOR CONTROL.</span>
+        </footer>
       </div>
-      <div class="clock" id="clock">00:00:00</div>
-    </div>
-  </section>
+    </main>
+  </div>
 
-  <section class="page" id="music">
-    <header class="page-heading"><h2>music</h2><p>what's on repeat right now</p></header>
-    <article class="music-card">
-      <div class="card-top"><strong>My playlist</strong><div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="spotify-placeholder">
-        <div class="cover-art"><span>Ｐ</span><small>PREDITOR / RADIO</small></div>
-        <div class="track-meta"><b>Late Night Mix</b><span>personal playlist</span><button id="playPreview" class="play">▶ &nbsp; preview vibe</button></div>
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow">PROFILE CONFIGURATION</div>
+          <h2 id="modalTitle">Add account<span>.</span></h2>
+        </div>
+        <button class="close-button" id="closeModal" aria-label="Close">×</button>
       </div>
-      <div class="track"><span class="track-no">01</span><div><b>Night Drive</b><small>Late night energy</small></div><span>03:12</span></div>
-      <div class="track"><span class="track-no">02</span><div><b>After Hours</b><small>Chill / slowed</small></div><span>02:48</span></div>
-      <div class="track"><span class="track-no">03</span><div><b>Neon Skies</b><small>Focus mode</small></div><span>03:35</span></div>
-      <p class="hint">Replace this demo playlist with your Spotify playlist embed when ready.</p>
-    </article>
-  </section>
 
-  <section class="page" id="projects">
-    <div class="project-feature">
-      <div class="project-visual"><div class="visual-window"><span class="window-dots">● ● ●</span><b>PREDITOR LABS</b><small>digital experiments / 2026</small><div class="visual-lines"></div></div></div>
-      <div class="project-title"><div><h2 id="projectName">Personal Portfolio</h2><p id="projectYear">2026</p></div><div class="project-state"><b id="projectStatus">In progress</b><small>project</small></div></div>
-    </div>
-    <div class="slider-controls"><button id="prevProject" aria-label="Previous project">←</button><div id="dots" class="dots"></div><button id="nextProject" aria-label="Next project">→</button></div>
-    <p class="project-description" id="projectDescription">A personal corner of the internet to share what I build, what I like and what I'm exploring.</p>
-    <div class="tech-list"><div><b id="techOne">HTML</b><small>interface</small></div><div><b id="techTwo">CSS</b><small>visual design</small></div></div>
-    <div class="tags" id="projectTags"><span>portfolio</span><span>web</span><span>design</span></div>
-  </section>
+      <form id="accountForm">
+        <label for="accountName">PROFILE NAME</label>
+        <input id="accountName" maxlength="24" placeholder="e.g. Main account" required>
 
-  <section class="page" id="journal">
-    <header class="page-heading"><h2>journal</h2><p>things i've made, tried and explored</p></header>
-    <div class="journal-list" id="journalList">
-      <article><small>dec 2026　·　project</small><h3>Personal Portfolio</h3><p>A minimal personal website with a dark interface, smooth navigation and a little blue glow.</p></article>
-      <article><small>nov 2026　·　gaming</small><h3>Gaming Setup & Experiments</h3><p>Testing games, settings and tools; collecting ideas for future builds.</p></article>
-      <article><small>oct 2026　·　learning</small><h3>Learning & Building</h3><p>Exploring web development and experimenting with small digital projects.</p></article>
-    </div>
-  </section>
+        <label for="robloxUsername">ROBLOX USERNAME</label>
+        <input id="robloxUsername" maxlength="24" placeholder="Your Roblox username" required>
 
-  <section class="page" id="more">
-    <header class="page-heading"><h2>more</h2><p>everything else that didn't fit anywhere</p></header>
-    <div class="more-grid">
-      <a class="more-card" href="#" id="setupLink"><span class="ghost-icon">▣</span><b>setup</b><small>gear & apps</small></a>
-      <a class="more-card" href="https://discord.com/" target="_blank" rel="noreferrer"><span class="ghost-icon">◉</span><b>contact</b><small>say hi</small></a>
-      <a class="more-card wide" href="mailto:your-email@example.com"><span class="ghost-icon">▱</span><b>commissions</b><small>work with me</small></a>
+        <label for="accountNote">NOTE <span class="optional">(OPTIONAL)</span></label>
+        <input id="accountNote" maxlength="60" placeholder="e.g. Main / Alt / Gaming">
+
+        <p class="form-warning">Never enter your Roblox password, cookies, or session tokens here.</p>
+
+        <div class="modal-actions">
+          <button type="button" class="outline-button" id="cancelModal">CANCEL</button>
+          <button type="submit" class="primary-button" id="saveAccountButton">SAVE PROFILE</button>
+        </div>
+      </form>
     </div>
-    <div class="socials"><a href="https://discord.com/" target="_blank" rel="noreferrer">DISCORD ↗</a><a href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="mailto:your-email@example.com">EMAIL ↗</a></div>
-  </section>
-  <footer><span>PREDITOR © <span id="year"></span></span><span>BUILT DIFFERENT<span class="blue">.</span></span></footer>
-</main>
-<div class="toast" id="toast"></div>
-<script src="script.js"></script>
-</body></html>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
